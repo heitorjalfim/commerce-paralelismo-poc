@@ -15,9 +15,9 @@ public class ProductService {
     @Transactional 
     public void comprar(Long id) {
         Product produto = productRepo.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Produto nao encontrado"));
+                .orElseThrow(() -> new IllegalArgumentException("produto nao encontrado"));
         if (produto.getEstoque() <= 0) {
-            throw new IllegalStateException("Produto sem estoque");
+            throw new IllegalStateException("produto sem estoque");
         }
         produto.setEstoque(produto.getEstoque() - 1);
         productRepo.save(produto);
