@@ -24,3 +24,15 @@ Campos considerados: id, nome, estoque, version. O backend é responsável pela 
 
 ## Teste
 `npm test` verifica validação e CRUD local. O contrato real precisa ser confirmado e testado com o Spring Boot. Não foi feita alteração no backend.
+
+## Compras e relatórios integrados
+
+As páginas Compras e Relatórios usam o Spring Boot mesmo quando o CRUD está em modo demonstração. Os produtos locais não são enviados ao backend.
+
+Na raiz do projeto, execute `./mvnw spring-boot:run -Dspring-boot.run.profiles=demo` (Linux/macOS) ou ` .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"` (PowerShell). O perfil demo insere três produtos apenas se o banco estiver vazio. Sem esse perfil, nenhum produto é criado automaticamente.
+
+Em outro terminal, execute `cd commerce-frontend` e `npm run dev`. Abra http://localhost:5173. A página Compras consulta `GET /produtos`, envia `POST /produtos/{id}/comprar` e recarrega o estoque após a tentativa. A página Relatórios consulta `GET /api/relatorios/paralelo` e apresenta o texto retornado e a duração HTTP total, não um benchmark de CPU. O relatório ainda usa métricas simuladas pelo backend original.
+
+O CRUD de escrita real permanece pendente: POST /produtos, PUT /produtos/{id} e DELETE /produtos/{id} não foram implementados nesta etapa, nem GET /produtos/{id}. Mantenha o CRUD em demonstração até a equipe definir essas rotas.
+
+Teste manual: compre um item com estoque 5 e confirme que passa para 4; repita até zerar; abra Relatórios e gere o relatório. Para testar conflitos simultâneos, utilize o ProductConcurrencyTest do backend. `npm test` verifica o CRUD local e o contrato HTTP com respostas simuladas.

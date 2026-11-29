@@ -14,7 +14,7 @@ import java.util.concurrent.CompletableFuture;
 @RequiredArgsConstructor 
 public class RelatorioController {
 
-    private RelatorioService relatorioService;
+    private final RelatorioService relatorioService;
 
     @GetMapping("/paralelo")
     public CompletableFuture<ResponseEntity<String>> obterRelatorioParalelo() {
