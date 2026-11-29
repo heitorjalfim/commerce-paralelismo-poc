@@ -51,3 +51,6 @@ Para comprovar a eficiência do paralelismo, foi conduzido um benchmark comparan
 
 ### Interpretação dos Resultados
 Os números demonstram uma **redução de aproximadamente 50% no tempo de resposta**, validando a eficácia do paralelismo adotado no projeto.
+## Frontend: compras e relatórios
+
+Consulte [commerce-frontend/README.md](commerce-frontend/README.md) para iniciar a interface e o perfil opcional `demo`. O catálogo de compras utiliza `GET /produtos`, a compra mantém `POST /produtos/{id}/comprar` e o relatório usa `GET /api/relatorios/paralelo`. As tarefas assíncronas do relatório ficam em `RelatorioTasks`, um bean separado para permitir a interceptação pelo Spring. Os valores do relatório continuam simulados. O benchmark original ainda compara tempos de espera diferentes, portanto não deve ser usado como medida rigorosa de speedup sem revisão.
