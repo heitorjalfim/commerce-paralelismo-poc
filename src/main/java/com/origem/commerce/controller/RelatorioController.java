@@ -21,4 +21,6 @@ public class RelatorioController {
         return relatorioService.gerarRelatorioConsolidado()
                 .thenApply(ResponseEntity::ok);
     }
+
+
 }

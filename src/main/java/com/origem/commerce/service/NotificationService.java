@@ -9,9 +9,9 @@ public class NotificationService {
     @Async 
     public void enviarNotificacaoVenda(Long produtoId) {
         try {
-            System.out.println("[FILA ASSINCRONA] Iniciando envio de e-mail ao artesão para o produto ID: " + produtoId);
+            System.out.println("[FILA ASSINCRONA] iniciando envio de e-mail ao artesão para o produto de id: " + produtoId);
             Thread.sleep(3000); 
-            System.out.println("[FILA ASSINCRONA] E-mail enviado com SUCESSO sem travar a API do cliente!");
+            System.out.println("[FILA ASSINCRONA] e-mail enviado com sucesso");
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
