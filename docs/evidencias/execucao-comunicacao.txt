@@ -1,0 +1,109 @@
+﻿Evidencia gerada em 2026-11-30 12:55:58 | processadores logicos: 8 | Microsoft Windows 11 Home Single Language
+backend na porta 8082; relatorio-service na porta 8081
+
+== 1. relatorio-service (processo separado, porta 8081) esta no ar ==
+{"threads":8,"status":"ok"}
+
+== 2. backend (porta 8082) tem 1000 produtos no H2 ==
+
+== 3. GET /api/relatorios/paralelo?modo=sequencial  (backend -> HTTP -> relatorio-service) ==
+total de itens: 1000 | pares comparados: 499500 | possíveis anúncios duplicados: 932 | modo: sequencial (1 thread) | tempo no serviço de relatórios: 5035 ms
+tempo total da requisicao vista pelo cliente: 5813 ms
+
+== 3. GET /api/relatorios/paralelo?modo=paralelo  (backend -> HTTP -> relatorio-service) ==
+total de itens: 1000 | pares comparados: 499500 | possíveis anúncios duplicados: 932 | modo: paralelo (8 threads) | tempo no serviço de relatórios: 1107 ms
+tempo total da requisicao vista pelo cliente: 1174 ms
+
+== 3. GET /api/relatorios/paralelo?modo=sequencial  (backend -> HTTP -> relatorio-service) ==
+total de itens: 1000 | pares comparados: 499500 | possíveis anúncios duplicados: 932 | modo: sequencial (1 thread) | tempo no serviço de relatórios: 4946 ms
+tempo total da requisicao vista pelo cliente: 5002 ms
+
+== 3. GET /api/relatorios/paralelo?modo=paralelo  (backend -> HTTP -> relatorio-service) ==
+total de itens: 1000 | pares comparados: 499500 | possíveis anúncios duplicados: 932 | modo: paralelo (8 threads) | tempo no serviço de relatórios: 1089 ms
+tempo total da requisicao vista pelo cliente: 1138 ms
+
+== 4. Resposta JSON completa (pares mais parecidos) ==
+{
+    "modo":  "paralelo",
+    "threads":  8,
+    "totalProdutos":  1000,
+    "paresComparados":  499500,
+    "paresSimilares":  932,
+    "duracaoMs":  1057,
+    "principais":  [
+                       {
+                           "idA":  5,
+                           "nomeA":  "Luminaria de ceramica tradicional de Bezerros",
+                           "idB":  40,
+                           "nomeB":  "LUMINARIA DE CERAMICA TRADICIONAL DE BEZERROS",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  5,
+                           "nomeA":  "Luminaria de ceramica tradicional de Bezerros",
+                           "idB":  577,
+                           "nomeB":  "LUMINARIA DE CERAMICA TRADICIONAL DE BEZERROS",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  6,
+                           "nomeA":  "Porta-retrato de barro trancado de Tracunhaem",
+                           "idB":  12,
+                           "nomeB":  "PORTA-RETRATO DE BARRO TRANCADO DE TRACUNHAEM",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  7,
+                           "nomeA":  "Vaso de madeira tradicional de Bezerros",
+                           "idB":  17,
+                           "nomeB":  "VASO DE MADEIRA TRADICIONAL DE BEZERROS",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  7,
+                           "nomeA":  "Vaso de madeira tradicional de Bezerros",
+                           "idB":  309,
+                           "nomeB":  "VASO DE MADEIRA TRADICIONAL DE BEZERROS",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  9,
+                           "nomeA":  "Colar de barro decorativo de Tracunhaem",
+                           "idB":  36,
+                           "nomeB":  "Colar de barro decorativo de Tracunhaem",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  14,
+                           "nomeA":  "Escultura de ceramica pintado a mao de Olinda",
+                           "idB":  169,
+                           "nomeB":  "ESCULTURA DE CERAMICA PINTADO A MAO DE OLINDA",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  15,
+                           "nomeA":  "Luminaria de renda bordado de Olinda",
+                           "idB":  27,
+                           "nomeB":  "LUMINARIA DE RENDA BORDADO DE OLINDA",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  17,
+                           "nomeA":  "VASO DE MADEIRA TRADICIONAL DE BEZERROS",
+                           "idB":  309,
+                           "nomeB":  "VASO DE MADEIRA TRADICIONAL DE BEZERROS",
+                           "similaridade":  1.0
+                       },
+                       {
+                           "idA":  18,
+                           "nomeA":  "Porta-retrato de palha pintado a mao de Tracunhaem",
+                           "idB":  225,
+                           "nomeB":  "PORTA-RETRATO DE PALHA PINTADO A MAO DE TRACUNHAEM",
+                           "similaridade":  1.0
+                       }
+                   ]
+}
+
+== 5. Derrubando o relatorio-service para provar a falha controlada ==
+HTTP 503 (esperado 503) - o backend continua no ar e responde ao catalogo:
+GET /produtos continua funcionando: 1000 produtos

@@ -20,7 +20,7 @@ Contrato PROPOSTO, ainda não confirmado no código Java:
 - PUT /produtos/{id} — `{ "nome": "Produto", "estoque": 12, "version": 0 }` (version enviada se presente na consulta; PATCH configurável)
 - DELETE /produtos/{id} — exclusão
 
-Campos considerados: id, nome, estoque, version. O backend é responsável pela validação, concorrência otimista e integridade. O modo demo não representa concorrência real. A rota base e o método de atualização são configuráveis. Se os DTOs ou rotas diferirem, adapte `src/api.js`. A página de relatórios é apenas uma reserva de navegação.
+Campos considerados: id, nome, estoque, version. O backend é responsável pela validação, concorrência otimista e integridade. O modo demo não representa concorrência real. A rota base e o método de atualização são configuráveis. Se os DTOs ou rotas diferirem, adapte `src/api.js`. A página de relatórios consome o backend real (veja "Compras e relatórios integrados" abaixo).
 
 ## Teste
 `npm test` verifica validação e CRUD local. O contrato real precisa ser confirmado e testado com o Spring Boot. Não foi feita alteração no backend.
@@ -31,7 +31,7 @@ As páginas Compras e Relatórios usam o Spring Boot mesmo quando o CRUD está e
 
 Na raiz do projeto, execute `./mvnw spring-boot:run -Dspring-boot.run.profiles=demo` (Linux/macOS) ou ` .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=demo"` (PowerShell). O perfil demo insere três produtos apenas se o banco estiver vazio. Sem esse perfil, nenhum produto é criado automaticamente.
 
-Em outro terminal, execute `cd commerce-frontend` e `npm run dev`. Abra http://localhost:5173. A página Compras consulta `GET /produtos`, envia `POST /produtos/{id}/comprar` e recarrega o estoque após a tentativa. A página Relatórios consulta `GET /api/relatorios/paralelo` e apresenta o texto retornado e a duração HTTP total, não um benchmark de CPU. O relatório ainda usa métricas simuladas pelo backend original.
+Em outro terminal, execute `cd commerce-frontend` e `npm run dev`. Abra http://localhost:5173. A página Compras consulta `GET /produtos`, envia `POST /produtos/{id}/comprar` e recarrega o estoque após a tentativa. A página Relatórios consulta `GET /api/relatorios/paralelo?modo=sequencial|paralelo` (há um seletor de modo) e apresenta o texto retornado e a duração HTTP total, não um benchmark de CPU. O relatório é real: o backend envia o catálogo ao `relatorio-service` (porta 8081, ver README da raiz), que calcula anúncios duplicados. Esse serviço precisa estar no ar; sem ele a página mostra o erro 503. Para subir tudo de uma vez, use `.\scripts\run-all.ps1` na raiz.
 
 O CRUD de escrita real permanece pendente: POST /produtos, PUT /produtos/{id} e DELETE /produtos/{id} não foram implementados nesta etapa, nem GET /produtos/{id}. Mantenha o CRUD em demonstração até a equipe definir essas rotas.
 

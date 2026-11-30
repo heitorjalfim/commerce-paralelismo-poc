@@ -18,4 +18,4 @@ export async function purchase(id){
  if(!/^[1-9][0-9]*$/.test(String(id)))throw Error('Informe um ID numérico positivo.');
  return request('POST','/produtos/'+encodeURIComponent(id)+'/comprar',undefined,'text');
 }
-export async function report(){return request('GET','/api/relatorios/paralelo',undefined,'text')}
+export async function report(modo='paralelo'){if(!['sequencial','paralelo'].includes(modo))throw Error('Modo inválido.');return request('GET','/api/relatorios/paralelo?modo='+modo,undefined,'text')}

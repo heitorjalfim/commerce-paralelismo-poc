@@ -1,0 +1,58 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.1)
+
+2026-11-30T12:56:39.216-03:00  INFO 23296 --- [commerce] [           main] c.origem.commerce.CommerceApplication    : Starting CommerceApplication v0.0.1-SNAPSHOT using Java 22.0.2 with PID 23296 (D:\2026\Estudos\Cesar School\Quarto Periodo\Fundamentos Da computação Concorrente, Paralela e distribuída\commerce-paralelismo-poc\target\commerce-0.0.1-SNAPSHOT.jar started by rodri_ in D:\2026\Estudos\Cesar School\Quarto Periodo\Fundamentos Da computação Concorrente, Paralela e distribuída\commerce-paralelismo-poc)
+2026-11-30T12:56:39.249-03:00  INFO 23296 --- [commerce] [           main] c.origem.commerce.CommerceApplication    : The following 1 profile is active: "demo"
+2026-11-30T12:56:42.022-03:00  INFO 23296 --- [commerce] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30T12:56:42.179-03:00  INFO 23296 --- [commerce] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 126 ms. Found 1 JPA repository interface.
+2026-11-30T12:56:44.436-03:00  INFO 23296 --- [commerce] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8082 (http)
+2026-11-30T12:56:44.480-03:00  INFO 23296 --- [commerce] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-30T12:56:44.480-03:00  INFO 23296 --- [commerce] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.24]
+2026-11-30T12:56:44.586-03:00  INFO 23296 --- [commerce] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 5120 ms
+2026-11-30T12:56:45.335-03:00  INFO 23296 --- [commerce] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T12:56:45.998-03:00  INFO 23296 --- [commerce] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:542dffa3-18c6-4b96-8e68-cf050f9a0fa0 user=SA
+2026-11-30T12:56:46.014-03:00  INFO 23296 --- [commerce] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T12:56:46.128-03:00  INFO 23296 --- [commerce] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-30T12:56:46.348-03:00  INFO 23296 --- [commerce] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-30T12:56:47.986-03:00  INFO 23296 --- [commerce] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-30T12:56:48.351-03:00  INFO 23296 --- [commerce] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:542dffa3-18c6-4b96-8e68-cf050f9a0fa0]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: 542DFFA3-18C6-4B96-8E68-CF050F9A0FA0/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-30T12:56:50.581-03:00  INFO 23296 --- [commerce] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-30T12:56:50.697-03:00  INFO 23296 --- [commerce] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30T12:56:50.948-03:00  INFO 23296 --- [commerce] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-30T12:56:52.109-03:00  WARN 23296 --- [commerce] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-30T12:56:53.541-03:00  INFO 23296 --- [commerce] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-30T12:56:53.761-03:00  INFO 23296 --- [commerce] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+2026-11-30T12:56:53.787-03:00  INFO 23296 --- [commerce] [           main] c.origem.commerce.CommerceApplication    : Started CommerceApplication in 16.245 seconds (process running for 17.92)
+2026-11-30T12:56:54.566-03:00  INFO 23296 --- [commerce] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-30T12:56:54.566-03:00  INFO 23296 --- [commerce] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-30T12:56:54.574-03:00  INFO 23296 --- [commerce] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 8 ms
+2026-11-30T12:56:57.150-03:00  INFO 23296 --- [commerce] [nio-8082-exec-6] c.o.commerce.service.RelatorioService    : [backend] chamando relatorio-service: modo=sequencial produtos=1000
+2026-11-30T12:57:02.870-03:00  INFO 23296 --- [commerce] [nio-8082-exec-6] c.o.commerce.service.RelatorioService    : [backend] relatorio-service respondeu: modo=sequencial threads=1 similares=932 duracaoMs=5035
+2026-11-30T12:57:02.981-03:00  INFO 23296 --- [commerce] [nio-8082-exec-7] c.o.commerce.service.RelatorioService    : [backend] chamando relatorio-service: modo=paralelo produtos=1000
+2026-11-30T12:57:04.123-03:00  INFO 23296 --- [commerce] [nio-8082-exec-7] c.o.commerce.service.RelatorioService    : [backend] relatorio-service respondeu: modo=paralelo threads=8 similares=932 duracaoMs=1107
+2026-11-30T12:57:04.145-03:00  INFO 23296 --- [commerce] [nio-8082-exec-8] c.o.commerce.service.RelatorioService    : [backend] chamando relatorio-service: modo=sequencial produtos=1000
+2026-11-30T12:57:09.130-03:00  INFO 23296 --- [commerce] [nio-8082-exec-8] c.o.commerce.service.RelatorioService    : [backend] relatorio-service respondeu: modo=sequencial threads=1 similares=932 duracaoMs=4946
+2026-11-30T12:57:09.163-03:00  INFO 23296 --- [commerce] [nio-8082-exec-9] c.o.commerce.service.RelatorioService    : [backend] chamando relatorio-service: modo=paralelo produtos=1000
+2026-11-30T12:57:10.285-03:00  INFO 23296 --- [commerce] [nio-8082-exec-9] c.o.commerce.service.RelatorioService    : [backend] relatorio-service respondeu: modo=paralelo threads=8 similares=932 duracaoMs=1089
+2026-11-30T12:57:10.304-03:00  INFO 23296 --- [commerce] [io-8082-exec-10] c.o.commerce.service.RelatorioService    : [backend] chamando relatorio-service: modo=paralelo produtos=1000
+2026-11-30T12:57:11.397-03:00  INFO 23296 --- [commerce] [io-8082-exec-10] c.o.commerce.service.RelatorioService    : [backend] relatorio-service respondeu: modo=paralelo threads=8 similares=932 duracaoMs=1057
+2026-11-30T12:57:13.483-03:00  INFO 23296 --- [commerce] [nio-8082-exec-1] c.o.commerce.service.RelatorioService    : [backend] chamando relatorio-service: modo=paralelo produtos=1000
+2026-11-30T12:57:13.499-03:00  WARN 23296 --- [commerce] [nio-8082-exec-1] c.o.commerce.service.RelatorioService    : [backend] relatorio-service indisponível: I/O error on POST request for "http://localhost:8081/relatorios/duplicidades": null

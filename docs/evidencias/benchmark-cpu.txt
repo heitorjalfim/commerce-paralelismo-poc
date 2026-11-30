@@ -1,0 +1,14 @@
+# Benchmark CPU: relatório de duplicidades
+Máquina: 8 processadores lógicos; Windows 11; Java 22.0.2; threads do pool: 8; repetições: 5; limiar: 0.85; semente: 42
+
+| Produtos | Pares comparados | Sequencial (ms) | Paralelo (ms) | Speedup | Throughput seq. (pares/s) | Throughput par. (pares/s) | Resultados iguais |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| 10 | 45 | 0.7 | 0.8 | 0.88x | 61830 | 54204 | sim |
+| 25 | 300 | 3.1 | 2.6 | 1.23x | 95323 | 117005 | sim |
+| 50 | 1225 | 15.7 | 5.9 | 2.68x | 78030 | 209373 | sim |
+| 250 | 31125 | 299.8 | 70.3 | 4.26x | 103811 | 442506 | sim |
+| 1000 | 499500 | 4809.3 | 1003.8 | 4.79x | 103861 | 497614 | sim |
+| 2000 | 1999000 | 19886.9 | 4027.7 | 4.94x | 100518 | 496314 | sim |
+
+Speedup = mediana sequencial / mediana paralela (>1 = paralelo mais rápido; <1 = mais lento).
+CSV salvo em: docs\evidencias\benchmark-cpu.csv
